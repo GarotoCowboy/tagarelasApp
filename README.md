@@ -109,9 +109,9 @@ Prefixo base: `/api/v1`
 
 ### Documentação Interativa (Swagger UI)
 
-Com a aplicação em execução, a especificação OpenAPI e a interface Swagger ficam disponíveis em:
-- `/swagger-ui.html`
-- `/v3/api-docs`
+Com a aplicação em execução (porta padrão `8081`), a especificação OpenAPI e a interface Swagger ficam disponíveis em:
+- `http://localhost:8081/swagger-ui.html`
+- `http://localhost:8081/v3/api-docs`
 
 ---
 
@@ -131,8 +131,24 @@ Com a aplicação em execução, a especificação OpenAPI e a interface Swagger
    cd tagarelasApp
    ```
 
-2. **Configure o ambiente local:**
-   Defina localmente as configurações necessárias de banco de dados, mensageria e segurança no seu arquivo `.env` (ignorado pelo Git) antes de iniciar os containers e a aplicação.
+2. **Crie o arquivo `.env` na raiz do projeto** (valores fictícios de exemplo para ambiente local — substitua conforme necessário):
+   ```dotenv
+   # RethinkDB
+   RETHINK_HOST=localhost
+   RETHINK_DATABASE=tagarelas_db
+   RETHINK_WEB_PORT=8080
+   RETHINK_CLIENT_DRIVER_PORT=28015
+   RETHINK_CLUSTER_COMMUNICATION_PORT=29015
+
+   # Apache Kafka & Kafka UI
+   KAFKA_HOST=localhost
+   KAFKA_PORT=9092
+   KAFKA_UI_PORT=8089
+
+   # Segurança (mínimo de 32 caracteres para HS256)
+   JWT_SECRET=substitua-por-uma-chave-secreta-segura-com-32-ou-mais-chars
+   ```
+   > **Nota:** O arquivo `.env` já está no `.gitignore` e é carregado automaticamente tanto pelo Docker Compose quanto pelo Spring Boot (`application.properties`). Na inicialização, o banco e as tabelas necessárias no RethinkDB são criados automaticamente.
 
 3. **Suba a infraestrutura (RethinkDB, Apache Kafka e Kafka UI):**
    ```bash
